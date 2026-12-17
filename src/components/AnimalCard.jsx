@@ -28,7 +28,7 @@ const AnimalCard = ({ animal }) => {
           </p>
 
           <h3 className="mt-3 text-xl font-bold text-[#286348]">
-            ৳ {animal.price.toLocaleString("en-IN")}
+            ৳ {animal.price}
           </h3>
 
           <div className="mt-1 flex justify-between text-sm text-gray-500">

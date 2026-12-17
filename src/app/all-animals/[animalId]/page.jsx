@@ -1,5 +1,12 @@
+import AnimalDetails from "@/components/AnimalDetails";
 import animals from "@/data/animals.json";
 import { notFound } from "next/navigation";
+
+export const generateStaticParams = async () => {
+  return animals.map((animal) => ({
+    animalId: animal.id.toString(),
+  }));
+};
 
 const AnimalDetailsPage = async ({ params }) => {
   const { animalId } = await params;
@@ -12,14 +19,7 @@ const AnimalDetailsPage = async ({ params }) => {
 
   return (
     <div>
-      <h1>{animal.name}</h1>
-      <p>Type: {animal.type}</p>
-      <p>Breed: {animal.breed}</p>
-      <p>Price: ৳{animal.price}</p>
-      <p>Weight: {animal.weight} KG</p>
-      <p>Age: {animal.age} Years</p>
-      <p>Location: {animal.location}</p>
-      <p>{animal.description}</p>
+      <AnimalDetails animal={animal}></AnimalDetails>
     </div>
   );
 };

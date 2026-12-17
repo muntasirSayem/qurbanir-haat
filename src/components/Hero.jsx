@@ -17,11 +17,10 @@ const Hero = () => {
             <br />
             from trusted farms across Bangladesh.
           </p>
-          <Link href="/all-animals">
-            <Button className="bg-[#00ff88] text-[#123826] font-semibold">
-              Browse Animals
-            </Button>
-          </Link>
+
+          <Button className="bg-[#00ff88] text-[#123826] font-semibold">
+            <Link href="/all-animals"> Browse Animals</Link>
+          </Button>
         </div>
         <div className="py-4 md:py-8">
           <Image

@@ -63,8 +63,13 @@ const Navbar = () => {
 
         {/* Desktop Buttons */}
         <div className="hidden gap-2 md:flex">
-          <Button variant="secondary">Sign in</Button>
-          <Button className="bg-[#123826] text-white">Register</Button>
+          <Button className="w-full bg-[#123826] text-white">
+            <Link href="/auth/login">Log in</Link>
+          </Button>
+
+          <Button variant="secondary" className="w-full">
+            <Link href="/auth/register">Register</Link>
+          </Button>
         </div>
 
         {/* Hamburger Button */}
@@ -91,10 +96,13 @@ const Navbar = () => {
           </ul>
 
           <div className="mt-4 flex flex-col gap-2">
-            <Button variant="secondary" className="w-full">
-              Sign in
+            <Button className="w-full bg-[#123826] text-white">
+              <Link href="/auth/login">Log in</Link>
             </Button>
-            <Button className="w-full bg-[#123826] text-white">Register</Button>
+
+            <Button variant="secondary" className="w-full">
+              <Link href="/auth/register">Register</Link>
+            </Button>
           </div>
         </div>
       )}
