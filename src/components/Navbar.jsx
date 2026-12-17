@@ -4,14 +4,14 @@ import Link from "next/link";
 const Navbar = () => {
   return (
     <div>
-      <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg">
-        <header className="flex h-16 items-center justify-between px-6">
+      <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg ">
+        <header className="flex flex-col sm:flex-row min-h-16 items-center justify-between px-6 py-4 gap-2">
           <div className="flex items-center gap-3">
             <Link href="/">
-              <p className="font-bold">Qurbanir Haat</p>
+              <p className="font-bold text-2xl sm:text-3xl">Qurbanir Haat</p>
             </Link>
           </div>
-          <ul className="flex items-center gap-4">
+          <ul className="flex items-center gap-4 font-medium">
             <li>
               <Link className="hover:underline" href="/">
                 Home
@@ -25,7 +25,9 @@ const Navbar = () => {
           </ul>
           <div className="flex flex-row gap-2">
             <Button variant="secondary">Sign in</Button>
-            <Button variant="primary">Register</Button>
+            <Button variant="primary" className="bg-[#123826]">
+              Register
+            </Button>
           </div>
         </header>
       </nav>
