@@ -4,10 +4,20 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@heroui/react";
 import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
+// import Image from "next/image";
 
 const Navbar = () => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { data, isPending } = authClient.useSession();
+
+  if (isPending) {
+    return <p>Loading...</p>;
+  }
+  console.log("Nav:", data);
+
+  const user = data?.user;
 
   const links = (
     <>
@@ -41,11 +51,6 @@ const Navbar = () => {
     </>
   );
 
-  const isActive = (href) => {
-    if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
-  };
-
   return (
     <nav className="sticky top-0 z-40 w-full border-b border-separator bg-background/70 backdrop-blur-lg">
       <header className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-6 py-4">
@@ -62,14 +67,36 @@ const Navbar = () => {
         </ul>
 
         {/* Desktop Buttons */}
-        <div className="hidden gap-2 md:flex">
-          <Button className="w-full bg-[#123826] text-white">
-            <Link href="/auth/login">Log in</Link>
-          </Button>
+        <div className="hidden items-center gap-3 md:flex">
+          {user ? (
+            <>
+              {/* <Image
+                src={user.image || "/default-avatar.png"}
+                alt="Profile"
+                className="h-10 w-10 rounded-full object-cover"
+                width={100}
+                height={100}
+              /> */}
+              <p>{user.name}</p>
 
-          <Button variant="secondary" className="w-full">
-            <Link href="/auth/register">Register</Link>
-          </Button>
+              <Button
+                onPress={async () => await authClient.signOut()}
+                className="bg-[#123826] text-white"
+              >
+                Sign Out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button className="bg-[#123826] text-white">
+                <Link href="/auth/login">Log in</Link>
+              </Button>
+
+              <Button variant="secondary">
+                <Link href="/auth/register">Register</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         {/* Hamburger Button */}
@@ -96,13 +123,37 @@ const Navbar = () => {
           </ul>
 
           <div className="mt-4 flex flex-col gap-2">
-            <Button className="w-full bg-[#123826] text-white">
-              <Link href="/auth/login">Log in</Link>
-            </Button>
+            {user ? (
+              <>
+                <div className="flex items-center justify-center gap-3">
+                  {/* <Image
+                    src={user.image || "/default-avatar.png"}
+                    alt="Profile"
+                    className="h-10 w-10 rounded-full object-cover"
+                    width={100}
+                    height={100}
+                  /> */}
+                  <span>{user.name}</span>
+                </div>
 
-            <Button variant="secondary" className="w-full">
-              <Link href="/auth/register">Register</Link>
-            </Button>
+                <Button
+                  onPress={async () => await authClient.signOut()}
+                  className="w-full bg-[#123826] text-white"
+                >
+                  Sign Out
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button className="w-full bg-[#123826] text-white">
+                  <Link href="/auth/login">Log in</Link>
+                </Button>
+
+                <Button variant="secondary" className="w-full">
+                  <Link href="/auth/register">Register</Link>
+                </Button>
+              </>
+            )}
           </div>
         </div>
       )}

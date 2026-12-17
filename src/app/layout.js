@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Suspense } from "react";
 import "animate.css";
+import { ToastContainer } from "react-toastify";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,6 +33,7 @@ export default function RootLayout({ children }) {
           <Navbar />
         </Suspense>
         <main className="bg-[#E5E5E5]">{children}</main>
+        <ToastContainer />
         <Footer />
       </body>
     </html>
