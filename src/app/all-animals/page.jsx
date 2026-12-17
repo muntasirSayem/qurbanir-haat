@@ -29,7 +29,7 @@ const AllAnimalsPage = () => {
           <option value="high">Price: High to Low</option>
         </select>
       </div>
-
+      {/* all-animals */}
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
         {sortedAnimals.map((animal) => (
           <AnimalCard key={animal.id} animal={animal} />

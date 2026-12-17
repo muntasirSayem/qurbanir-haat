@@ -25,7 +25,7 @@ const Hero = () => {
         <div className="py-4 md:py-8">
           <Image
             className="rounded-2xl"
-            src="/cows/1.jpg"
+            src="/animals/1.jpg"
             alt="Deshi Cow"
             width={500}
             height={300}

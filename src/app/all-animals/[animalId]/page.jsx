@@ -1,4 +1,6 @@
+export const instant = false;
 import AnimalDetails from "@/components/AnimalDetails";
+import BookingForm from "@/components/BookingForm";
 import animals from "@/data/animals.json";
 import { notFound } from "next/navigation";
 
@@ -19,7 +21,10 @@ const AnimalDetailsPage = async ({ params }) => {
 
   return (
     <div>
-      <AnimalDetails animal={animal}></AnimalDetails>
+      <AnimalDetails animal={animal} />
+      <div className="mx-4 md:mx-0">
+        <BookingForm animal={animal} />
+      </div>
     </div>
   );
 };
