@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const Footer = () => {
   return (
-    <div className=" bg-[#123826] p-16">
+    <div className=" bg-[#123826] px-6 py-16">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-12 max-w-6xl mx-auto">
         <div className="col-span-2">
           <Link href="/" className="flex items-center gap-3">
