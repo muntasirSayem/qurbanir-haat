@@ -9,7 +9,7 @@
         "age": 3,
         "location": "Bogura",
         "description": "Healthy deshi cow suitable for Qurbani. Well fed with natural খাবার.",
-        "image": "https://i.postimg.cc/example-cow1.jpg",
+        "image": "/animals/1.jpg",
         "category": "Large Animal"
     },
     {
@@ -22,7 +22,7 @@
         "age": 4,
         "location": "Dhaka",
         "description": "Healthy premium Sahiwal cow with a strong body and excellent health.",
-        "image": "https://i.postimg.cc/example-cow2.jpg",
+        "image": "/animals/2.jpg",
         "category": "Large Animal"
     },
     {
@@ -35,7 +35,7 @@
         "age": 1,
         "location": "Rajshahi",
         "description": "Healthy Black Bengal goat, naturally raised and suitable for Qurbani.",
-        "image": "https://i.postimg.cc/example-goat1.jpg",
+        "image": "/animals/3.jpg",
         "category": "Small Animal"
     },
     {
@@ -48,7 +48,7 @@
         "age": 3,
         "location": "Chattogram",
         "description": "Attractive Red Sindhi cow with good body condition and proper feeding.",
-        "image": "https://i.postimg.cc/example-cow3.jpg",
+        "image": "/animals/4.jpg",
         "category": "Large Animal"
     },
     {
@@ -61,7 +61,7 @@
         "age": 2,
         "location": "Kushtia",
         "description": "Well-maintained Jamunapari goat with a healthy body and good weight.",
-        "image": "https://i.postimg.cc/example-goat2.jpg",
+        "image": "/animals/5.jpg",
         "category": "Small Animal"
     },
     {
@@ -74,7 +74,7 @@
         "age": 4,
         "location": "Mymensingh",
         "description": "Large and healthy crossbreed cow, well fed and suitable for Qurbani.",
-        "image": "https://i.postimg.cc/example-cow4.jpg",
+        "image": "/animals/6.jpg",
         "category": "Large Animal"
     }
 ]

@@ -1,9 +1,10 @@
 import { Button } from "@heroui/react";
 import Image from "next/image";
+import Link from "next/link";
 
 const Hero = () => {
   return (
-    <div className="max-w-6xl mx-auto bg-[#123826] my-8 rounded-2xl">
+    <div className="max-w-6xl mx-auto bg-[#123826] mb-8 rounded-2xl">
       <div className="flex flex-col md:flex-row justify-between px-4 md:px-8">
         <div className="py-4 md:py-8 space-y-4">
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-8 sm:leading-16">
@@ -16,9 +17,11 @@ const Hero = () => {
             <br />
             from trusted farms across Bangladesh.
           </p>
-          <Button className="bg-[#00ff88] text-[#123826] font-semibold">
-            Browse Animals
-          </Button>
+          <Link href="/all-animals">
+            <Button className="bg-[#00ff88] text-[#123826] font-semibold">
+              Browse Animals
+            </Button>
+          </Link>
         </div>
         <div className="py-4 md:py-8">
           <Image

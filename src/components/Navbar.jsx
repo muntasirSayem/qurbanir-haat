@@ -33,7 +33,7 @@ const Navbar = () => {
             <li>
               <Link
                 className={`px-3 py-2 rounded-full ${
-                  pathname === "/all-animals"
+                  pathname.startsWith("/all-animals")
                     ? "bg-[#123826] text-white"
                     : "hover:underline"
                 }`}
