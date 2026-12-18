@@ -18,7 +18,7 @@ const ProfilePage = () => {
     <div className=" max-w-6xl mx-auto my-12">
       {/* title */}
       <div>
-        <h1 className="text-4xl font-bold mb-6">MY PROFILE</h1>
+        <h1 className="mb-8 text-2xl font-bold text-[#244536]">My Profile</h1>
       </div>
       {/* profile card */}
       <div className="rounded-xl bg-white p-6 shadow-sm">

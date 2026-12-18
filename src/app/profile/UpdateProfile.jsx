@@ -56,7 +56,6 @@ const UpdateProfile = ({ user }) => {
                     id="image"
                     name="image"
                     type="url"
-                    defaultValue={user?.image || ""}
                     placeholder="https://example.com/photo.jpg"
                     className="h-12 rounded-lg bg-[#f5f5e9] px-3"
                   />
@@ -71,7 +70,6 @@ const UpdateProfile = ({ user }) => {
                     id="name"
                     name="name"
                     type="text"
-                    defaultValue={user?.name || ""}
                     placeholder="Your full name"
                     className="h-12 rounded-lg bg-[#f5f5e9] px-3"
                   />
