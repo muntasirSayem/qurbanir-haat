@@ -143,8 +143,6 @@ const LoginPage = () => {
                     toast.error(error.message || "Google login failed!");
                     return;
                   }
-
-                  toast.success("Google login successful.");
                 }}
                 className="w-full rounded-xl border border-gray-200 bg-white py-4 text-sm font-semibold text-[#123826] transition hover:bg-gray-50"
               >

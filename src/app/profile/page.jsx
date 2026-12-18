@@ -1,9 +1,9 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
-import { Button } from "@heroui/react";
 import Image from "next/image";
 import UpdateProfile from "./UpdateProfile";
+import { redirect } from "next/navigation";
 
 const ProfilePage = () => {
   const { data, isPending } = authClient.useSession();
@@ -12,10 +12,14 @@ const ProfilePage = () => {
     return <p>Loading...</p>;
   }
 
+  if (!data?.user) {
+    redirect("/auth/login");
+  }
+
   const user = data?.user;
 
   return (
-    <div className=" max-w-6xl mx-auto my-12">
+    <div className=" max-w-6xl mx-auto my-12 px-4">
       {/* title */}
       <div>
         <h1 className="mb-8 text-2xl font-bold text-[#244536]">My Profile</h1>
