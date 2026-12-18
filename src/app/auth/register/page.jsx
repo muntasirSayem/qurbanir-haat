@@ -153,12 +153,16 @@ const RegisterPage = () => {
             </div>
             <Button
               type="button"
-              onPress={async () =>
-                await authClient.signIn.social({
+              onPress={async () => {
+                const { error } = await authClient.signIn.social({
                   provider: "google",
                   callbackURL: "/",
-                })
-              }
+                });
+
+                if (error) {
+                  toast.error(error.message || "Google login failed!");
+                }
+              }}
               className="w-full rounded-xl border border-gray-200 bg-white py-4 font-semibold text-[#123826] transition hover:bg-gray-50"
             >
               Continue with Google

@@ -4,7 +4,7 @@ QurbaniHat is a simple web application where users can explore Qurbani animals, 
 
 ## Live URL
 
-[Visit QurbaniHat](YOUR_LIVE_URL)
+[Visit QurbaniHat](https://qurbanir-haat.vercel.app)
 
 ## Key Features
 
