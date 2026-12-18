@@ -23,21 +23,18 @@ const RegisterPage = () => {
 
     console.log("User Data:", userData);
 
-    const { data, error } = await authClient.signUp.email({
+    const { error } = await authClient.signUp.email({
       name: userData.name,
       email: userData.email,
       password: userData.password,
       image: userData.image,
-      callbackURL: "/",
+      callbackURL: "/auth/login",
     });
 
     if (error) {
-      console.log("Signup Error:", error);
       toast.error(error.message || "Registration failed!");
       return;
     }
-
-    console.log("Signup Success:", data);
 
     form.reset();
     toast.success("Registration successful!");

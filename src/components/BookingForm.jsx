@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { authClient } from "@/lib/auth-client";
 import {
   Button,
   Form,
@@ -13,6 +15,7 @@ import {
 
 const BookingForm = ({ animal }) => {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const { data: session, isPending } = authClient.useSession();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -29,6 +32,27 @@ const BookingForm = ({ animal }) => {
     e.currentTarget.reset();
     setIsSubmitted(true);
   };
+
+  if (isPending) {
+    return <p className="py-10 text-center">Loading...</p>;
+  }
+
+  if (!session) {
+    return (
+      <div className="mx-auto my-10 max-w-xl rounded-xl border p-8 text-center">
+        <h2 className="mb-3 text-xl font-bold">Login Required</h2>
+        <p className="mb-5 text-gray-500">
+          You need to login before booking this animal.
+        </p>
+        <Link
+          href="/auth/login"
+          className="rounded-lg bg-[#205b42] px-6 py-3 text-white"
+        >
+          Login Now
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto my-10 w-full max-w-xl rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
