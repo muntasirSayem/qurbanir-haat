@@ -16,7 +16,6 @@ const Navbar = () => {
   if (isPending) {
     return <p>Loading...</p>;
   }
-  console.log("Nav:", data);
 
   const user = data?.user;
 
@@ -71,16 +70,16 @@ const Navbar = () => {
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
-              <Image
-                src={user.image || " "}
-                alt="Profile"
-                className="h-10 w-10 rounded-full object-cover"
-                width={10}
-                height={10}
-                unoptimized
-              />
-              <p>{user.name}</p>
-
+              <Link href="/profile">
+                <Image
+                  src={user.image || "/default-avatar.png"}
+                  alt="Profile"
+                  className="h-10 w-10 cursor-pointer rounded-full object-cover"
+                  width={40}
+                  height={40}
+                  unoptimized
+                />
+              </Link>
               <Button
                 onPress={async () => await authClient.signOut()}
                 className="bg-[#123826] text-white"
@@ -128,14 +127,16 @@ const Navbar = () => {
             {user ? (
               <>
                 <div className="flex items-center justify-center gap-3">
-                  {/* <Image
-                    src={user.image || "/default-avatar.png"}
-                    alt="Profile"
-                    className="h-10 w-10 rounded-full object-cover"
-                    width={100}
-                    height={100}
-                  /> */}
-                  <span>{user.name}</span>
+                  <Link href="/profile" className="flex justify-center">
+                    <Image
+                      src={user.image || "/default-avatar.png"}
+                      alt="Profile"
+                      className="h-10 w-10 cursor-pointer rounded-full object-cover"
+                      width={40}
+                      height={40}
+                      unoptimized
+                    />
+                  </Link>
                 </div>
 
                 <Button
