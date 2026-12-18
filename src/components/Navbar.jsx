@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Button } from "@heroui/react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import Image from "next/image";
 // import Image from "next/image";
 
 const Navbar = () => {
@@ -70,20 +71,21 @@ const Navbar = () => {
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
-              {/* <Image
-                src={user.image || "/default-avatar.png"}
+              <Image
+                src={user.image || " "}
                 alt="Profile"
                 className="h-10 w-10 rounded-full object-cover"
-                width={100}
-                height={100}
-              /> */}
+                width={10}
+                height={10}
+                unoptimized
+              />
               <p>{user.name}</p>
 
               <Button
                 onPress={async () => await authClient.signOut()}
                 className="bg-[#123826] text-white"
               >
-                Sign Out
+                Log Out
               </Button>
             </>
           ) : (

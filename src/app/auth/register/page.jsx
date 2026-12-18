@@ -1,7 +1,14 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
-import { Button, Form } from "@heroui/react";
+import {
+  Button,
+  FieldError,
+  Form,
+  Input,
+  Label,
+  TextField,
+} from "@heroui/react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { toast } from "react-toastify";
@@ -34,7 +41,7 @@ const RegisterPage = () => {
 
     form.reset();
     toast.success("Registration successful!");
-    redirect("/")
+    redirect("/auth/login");
   };
 
   return (
@@ -65,71 +72,100 @@ const RegisterPage = () => {
                 Join Qurbanir Haat and find the right animal for your family.
               </p>
             </div>
-
             <Form onSubmit={onSubmit} className="space-y-3">
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-800">
-                  Full name
-                </label>
-                <input
-                  name="name"
+              {/* name  */}
+              <TextField
+                name="name"
+                isRequired
+                validate={(value) => {
+                  if (value.length < 3) {
+                    return "Name must be at least 3 characters.";
+                  }
+                  return null;
+                }}
+              >
+                <Label className="font-bold text-gray-700">Full name</Label>
+                <Input
                   type="text"
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-4 outline-none focus:border-[#205b42]"
+                  minLength={3}
+                  aria-label="Full name"
                 />
-              </div>
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-800">
-                  Email address
-                </label>
-                <input
-                  name="email"
+                <FieldError />
+              </TextField>
+              {/* email  */}
+              <TextField
+                name="email"
+                isRequired
+                validate={(value) => {
+                  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                    return "Please enter a valid email address.";
+                  }
+                  return null;
+                }}
+              >
+                <Label className="font-bold text-gray-700">Email address</Label>
+                <Input
                   type="email"
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-4 outline-none focus:border-[#205b42]"
+                  aria-label="Email address"
                 />
-              </div>
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-800">
-                  Photo URL
-                </label>
-                <input
-                  name="image"
+                <FieldError />
+              </TextField>
+              {/* image  */}
+              <TextField name="image" isRequired>
+                <Label className="font-bold text-gray-700">Photo URL</Label>
+                <Input
                   type="url"
                   placeholder="Paste your photo link"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-4 outline-none focus:border-[#205b42]"
+                  aria-label="Photo URL"
                 />
-              </div>
-              <div>
-                <label className="mb-2 block text-sm font-semibold text-gray-800">
-                  Password
-                </label>
-                <input
-                  name="password"
+                <FieldError />
+              </TextField>
+              {/* password  */}
+              <TextField
+                name="password"
+                isRequired
+                validate={(value) => {
+                  if (value.length < 8) {
+                    return "Password must be at least 8 characters.";
+                  }
+                  return null;
+                }}
+              >
+                <Label className="font-bold text-gray-700">Password</Label>
+                <Input
                   type="password"
                   placeholder="At least 8 characters"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-4 outline-none focus:border-[#205b42]"
+                  minLength={8}
+                  aria-label="Password"
                 />
-              </div>
+                <FieldError />
+              </TextField>
+
               <Button
                 type="submit"
                 className="w-full rounded-xl bg-[#205b42] py-4 font-semibold text-white transition hover:bg-[#123826]"
               >
-                Create account
+                Register
               </Button>
             </Form>
 
             <div className="my-6 text-center text-xs text-gray-500">
               OR CONTINUE WITH
             </div>
-
             <Button
-              type=""
+              type="button"
+              onPress={async () =>
+                await authClient.signIn.social({
+                  provider: "google",
+                  callbackURL: "/",
+                })
+              }
               className="w-full rounded-xl border border-gray-200 bg-white py-4 font-semibold text-[#123826] transition hover:bg-gray-50"
             >
               Continue with Google
             </Button>
-
             <p className="mt-8 text-center text-sm text-gray-500">
               Already have an account?{" "}
               <Link

@@ -10,6 +10,19 @@ export const auth = betterAuth({
     enabled: true,
     autoSignIn: false,
   },
+  baseURL: process.env.BETTER_AUTH_URL,
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    },
+  },
+  account: {
+    accountLinking: {
+      enabled: true,
+      trustedProviders: ["google"],
+    },
+  },
   database: mongodbAdapter(db, {
     client,
   }),
