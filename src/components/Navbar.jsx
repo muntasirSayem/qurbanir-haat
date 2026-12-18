@@ -14,7 +14,7 @@ const Navbar = () => {
   const { data, isPending } = authClient.useSession();
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <p className="text-center">Loading...</p>;
   }
 
   const user = data?.user;

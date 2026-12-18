@@ -4,12 +4,13 @@ import { authClient } from "@/lib/auth-client";
 import Image from "next/image";
 import UpdateProfile from "./UpdateProfile";
 import { redirect } from "next/navigation";
+import Loading from "../all-animals/loading";
 
 const ProfilePage = () => {
   const { data, isPending } = authClient.useSession();
 
   if (isPending) {
-    return <p>Loading...</p>;
+    return <Loading/>;
   }
 
   if (!data?.user) {
