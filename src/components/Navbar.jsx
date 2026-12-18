@@ -72,7 +72,7 @@ const Navbar = () => {
             <>
               <Link href="/profile">
                 <Image
-                  src={user.image || "/default-avatar.png"}
+                  src={user.image || " "}
                   alt="Profile"
                   className="h-10 w-10 cursor-pointer rounded-full object-cover"
                   width={40}
@@ -129,7 +129,7 @@ const Navbar = () => {
                 <div className="flex items-center justify-center gap-3">
                   <Link href="/profile" className="flex justify-center">
                     <Image
-                      src={user.image || "/default-avatar.png"}
+                      src={user.image || " "}
                       alt="Profile"
                       className="h-10 w-10 cursor-pointer rounded-full object-cover"
                       width={40}

@@ -31,7 +31,7 @@ const ProfilePage = () => {
           <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-[#eaf0df] text-xl font-bold text-[#24513d]">
             {user?.image ? (
               <Image
-                src={user?.image || "/default-avatar.png"}
+                src={user?.image || " "}
                 alt="Profile"
                 width={80}
                 height={80}
