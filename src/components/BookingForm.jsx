@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "react-toastify";
 import {
   Button,
   Form,
@@ -28,6 +29,7 @@ const BookingForm = ({ animal }) => {
     bookingData.animalPrice = animal.price;
 
     console.log(bookingData);
+    toast.success("Booked successfully!");
 
     e.currentTarget.reset();
     setIsSubmitted(true);
