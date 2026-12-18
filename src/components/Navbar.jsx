@@ -82,7 +82,7 @@ const Navbar = () => {
               </Link>
               <Button
                 onPress={async () => await authClient.signOut()}
-                className="bg-[#123826] text-white"
+                className="bg-red-900 text-white"
               >
                 Log Out
               </Button>
@@ -141,9 +141,9 @@ const Navbar = () => {
 
                 <Button
                   onPress={async () => await authClient.signOut()}
-                  className="w-full bg-[#123826] text-white"
+                  className="w-full bg-red-900 text-white"
                 >
-                  Sign Out
+                  Log Out
                 </Button>
               </>
             ) : (
